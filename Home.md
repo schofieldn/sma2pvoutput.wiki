@@ -9,22 +9,22 @@ The SMA2PVOutput.ps1 script is intended to be used in conjunction with the Sunny
 The script can be run on a scheduled basis to periodically post status updates that can then be viewed remotely via the pvoutput.org web site.
 ## Donations
 
-Please consider donating to PVOutput via their [donations page](http://www.pvoutput.org/donate.jsp). Bitcoin donations to the SMA2PVOutput.ps1 author are also welcome via the address `182naT22dToTg7jQ9KM2KmKFnjfqeRna2F`.
+Please consider donating to PVOutput via their [donations page](https://www.pvoutput.org/donate.jsp). Bitcoin donations to the SMA2PVOutput.ps1 author are also welcome via the address `182naT22dToTg7jQ9KM2KmKFnjfqeRna2F`.
 # Getting Started
 ## PVOutput.org
-[ http://www.pvoutput.org]( http://www.pvoutput.org) is a free service for sharing, comparing and monitoring live solar photovoltaic (PV) and energy consumption data. In order to upload data to a system on PVOutput, it is first necessary to register an account.
+[ https://www.pvoutput.org]( https://www.pvoutput.org) is a free service for sharing, comparing and monitoring live solar photovoltaic (PV) and energy consumption data. In order to upload data to a system on PVOutput, it is first necessary to register an account.
 
 Once you have registered a user, log in and add your system(s) to the account.
 
-For more information on PVOutput, see [http://www.pvoutput.org/help.html](http://www.pvoutput.org/help.html)
+For more information on PVOutput, see [https://www.pvoutput.org/help.html](https://www.pvoutput.org/help.html)
 ## API Settings
 
-Your [account settings](http://www.pvoutput.org/account.jsp) page on pvoutput.org includes a section titled `API Settings`. In order for the script to function you should ensure that the `API Access` setting within this section is set to `Enabled`.
+Your [account settings](https://www.pvoutput.org/account.jsp) page on pvoutput.org includes a section titled `API Settings`. In order for the script to function you should ensure that the `API Access` setting within this section is set to `Enabled`.
 
-Once `API Access` is `Enabled`, you need an API Key which can be generated from the [account settings](http://www.pvoutput.org/account.jsp) page by clicking on the `New Key` button. The API Key is stored in the SMA2PVOutput.ps1 script as a method of authenticating with pvoutput.org.
+Once `API Access` is `Enabled`, you need an API Key which can be generated from the [account settings](https://www.pvoutput.org/account.jsp) page by clicking on the `New Key` button. The API Key is stored in the SMA2PVOutput.ps1 script as a method of authenticating with pvoutput.org.
 ## Adding a system
 
-Your [account settings](http://www.pvoutput.org/account.jsp) page on pvoutput.org also includes a section titled Registered Systems. Use the `Add System` link to register a new system. The System Id is also stored in the SMA2PVOutput.ps1 script as a means of identifying the system whose data is being uploaded.
+Your [account settings](https://www.pvoutput.org/account.jsp) page on pvoutput.org also includes a section titled Registered Systems. Use the `Add System` link to register a new system. The System Id is also stored in the SMA2PVOutput.ps1 script as a means of identifying the system whose data is being uploaded.
 
 Edit the properties of the system you have registered and change the `Status Interval` setting to `5 minutes`. The Status Interval setting can be found in the section titled Live Settings .
 
@@ -43,7 +43,7 @@ The Windows system should also have access to the internet in order to post stat
 # Software Requirements
 ## Windows PowerShell
 
-The script has been tested with Windows PowerShell 4.0, but is intended to work with Windows PowerShell 3.0 or above. PowerShell 3.0 is part of the Windows Management Framework 3.0 (WMF3) and requires Windows 7 Service Pack 1 or higher with .NET Framework 4.0. PowerShell 4.0 is a component of WMF4 and requires .NET Framework 4.5.
+The script has been tested with Windows PowerShell 7.2, but is intended to work with Windows PowerShell 3.0 or above. PowerShell 3.0 is part of the Windows Management Framework 3.0 (WMF3) and requires Windows 7 Service Pack 1 or higher with .NET Framework 4.0. PowerShell 4.0 is a component of WMF4 and requires .NET Framework 4.5.
 ## Sunny Explorer
 
 Sunny Explorer is a software tool provided by SMA Solar Technology AG for visualising and managing data from one or more SMA inverters. The SMA2PVOutput.ps1 script uses functionality provided by the Sunny Explorer application to export status information from the inverter(s) to a comma separated value (CSV) file.
@@ -73,11 +73,11 @@ Open your local copy of the SMA2PVOutput.ps1 script in a text editor (eg Notepad
 
 `$SystemId`
 
-This value is the System Id of your system as reported alongside the system name in the [account settings](http://www.pvoutput.org/account.jsp) on the pvoutput.org web site.
+This value is the System Id of your system as reported alongside the system name in the [account settings](https://www.pvoutput.org/account.jsp) on the pvoutput.org web site.
 
 `$ApiKey`
 
-This value is the API Key of your system as listed in the API Settings section of the [account settings](http://www.pvoutput.org/account.jsp) on the pvoutput.org web site.
+This value is the API Key of your system as listed in the API Settings section of the [account settings](https://www.pvoutput.org/account.jsp) on the pvoutput.org web site.
 
 `$SEPath`
 
@@ -144,11 +144,11 @@ The script is intended to be run periodically during daylight hours to capture t
 
 The inverter typically stores status information at 5 minute intervals. The following command could therefore be scheduled to run at, say, 15 minute intervals starting at 1 minute past the hour:
 
-`powershell.exe -command "& \"C:\Users\username\Documents\SMA\Sunny Explorer\SMA2PVOutput.ps1\" -ExportFromInverter"`
+`pwsh.exe -command "& \"C:\Users\username\Documents\SMA\Sunny Explorer\SMA2PVOutput.ps1\" -ExportFromInverter"`
 
 Assuming the above is only scheduled to run during daylight hours, the following command could be scheduled as an end-of-day job to take care of any glitches and ensure all statuses already exported today are uploaded in batch mode:
 
-`powershell.exe -command "& \"C:\Users\username\Documents\SMA\Sunny Explorer\SMA2PVOutput.ps1\" -BatchMode"`
+`pwsh.exe -command "& \"C:\Users\username\Documents\SMA\Sunny Explorer\SMA2PVOutput.ps1\" -BatchMode"`
 
 The scheduled task should be configured to run whether or not the user is logged in or not. Consider running the task under the SYSTEM account to avoid problems with user privileges.
 
@@ -156,7 +156,7 @@ The scheduled task should be configured to run whether or not the user is logged
 
 I have a background in IT and developed the script to meet my own needs, but also to challenge myself with an unfamiliar scripting language.
 
-The script is currently being used to feed generation information on my PV system to pvoutput.org. You can see the results [here](http://www.pvoutput.org/list.jsp?userid=2821).
+The script is currently being used to feed generation information on my PV system to pvoutput.org. You can see the results [here](https://www.pvoutput.org/list.jsp?userid=2821).
 
 Feedback on the script is welcome. Please email me at [neil.schofield1@gmail.com](mailto:neil.schofield1@gmail.com).
 
